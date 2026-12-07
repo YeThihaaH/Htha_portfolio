@@ -1,6 +1,6 @@
 import { PageIntro, Pill, ContactInvite } from "@/components/ui";
 import { skills, certifications, competitions } from "@/lib/content";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
   "Skills & certifications",
   "Technical skills, certifications, ongoing Google Project Management studies, and accurate CTF and hackathon participation records.",

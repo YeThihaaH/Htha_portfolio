@@ -42,7 +42,9 @@ app/
   globals.css              Themes, responsive layout, reduced motion
   not-found.tsx            Custom 404
   sitemap.ts / robots.ts   Generated sitemap.xml and robots.txt
-  icon.svg                 Favicon
+  icon.svg                 Theme-aware HT favicon
+  favicon.ico              32x32 favicon
+  apple-icon.png           180x180 Apple icon (Next.js convention)
   opengraph-image.tsx       Social preview image
 components/                Navbar, Footer, Button, Pill, Card, ThemeToggle,
                            ProjectCard, Section, Hero3D, forms and diagrams
@@ -55,7 +57,10 @@ content/
   case-studies/*.mdx        Three source-based case studies
   writeups.json            One placeholder record
   writeups/*.mdx            One placeholder article
-lib/                       Content types, metadata, validation, rate limiting
+public/                    Apple touch icon, 192/512 icons, site.webmanifest
+lib/site.ts                Shared site metadata, viewport, theme colors
+lib/structured-data.ts     Person and BreadcrumbList JSON-LD
+lib/                       Content types, validation, rate limiting
 scripts/                   Local runtime compatibility and verification
 tests/                     Validation and rate-limit tests
 tailwind.config.ts         Colors mapped to semantic CSS variables
@@ -88,7 +93,7 @@ The status dot is labeled Contact because availability was not documented. The h
 - Edit JSON for identity, projects, skills, certifications, and competitions. Maintain the contracts in `lib/content.ts`.
 - Featured project slugs map to local MDX files in `content/case-studies`. Only trusted, locally authored MDX is compiled; never compile untrusted user submissions.
 - Academic years are study years (1st/2nd/3rd), not inferred calendar years. Individual project dates are intentionally absent.
-- Replace the clearly marked writeup placeholder with a genuine article and metadata. Set `placeholder: false` to include it in the sitemap and allow indexing. Set its real reading time.
+- Replace the clearly marked writeup placeholder with a genuine article and metadata. Set `placeholder: false`, a real `publishedAt` date (`YYYY-MM-DD`), tags, and reading time. Publication metadata requires a valid date for real articles. The placeholder has `publishedAt: null`, is noindexed, and is omitted from the sitemap.
 - Metadata is generated per route; configure `NEXT_PUBLIC_SITE_URL` before building to produce correct canonical/OG/sitemap URLs. The local fallback is http://localhost:3000, not an invented production domain.
 - Case-study security considerations are handling guidelines, not claims that unrecorded controls were implemented.
 
@@ -115,7 +120,7 @@ Headers in `next.config.ts`:
 
 ## Validation record
 
-`npm audit` on 2026-12-07: **0 vulnerabilities** (including development dependencies). Lockfile is included. Local automated and visual results are recorded in `VALIDATION.md` once verification completes. Lighthouse scores are measurements from the local test environment, not a deployment guarantee.
+Dependency audit on 2026-12-08: **0 vulnerabilities** (including development dependencies). Lockfile is included. Local automated, SEO, and visual results are recorded in [VALIDATION.md](VALIDATION.md). Lighthouse scores are measurements from the local test environment, not a deployment guarantee.
 
 ## Before publishing
 
@@ -127,3 +132,35 @@ Headers in `next.config.ts`:
 - [ ] Verify certification evidence, project descriptions, and availability wording yourself.
 - [ ] Check mobile/desktop, both themes, keyboard access, and deployed Lighthouse results.
 - [ ] Recheck the public content for private details before every publish.
+
+## Favicon, metadata, and SEO
+
+The HT monogram uses near-black `#080808` and off-white `#F1F1EF`. `app/icon.svg` switches its colors with `prefers-color-scheme`. The checked-in raster files are generated from the same SVG with `npm run icons:generate` (Sharp is a development dependency); they are ready to serve without generation during deployment.
+
+| Public URL              | Implementation                | Format / size                                    |
+| ----------------------- | ----------------------------- | ------------------------------------------------ |
+| `/favicon.ico`          | `app/favicon.ico`             | ICO, 32×32                                       |
+| `/icon.svg`             | `app/icon.svg`                | Adaptive SVG                                     |
+| `/apple-icon.png`       | `app/apple-icon.png`          | PNG, 180×180; Next.js app convention             |
+| `/apple-touch-icon.png` | `public/apple-touch-icon.png` | PNG, 180×180; conventional alias                 |
+| `/icon-192.png`         | `public/icon-192.png`         | PNG, 192×192                                     |
+| `/icon-512.png`         | `public/icon-512.png`         | PNG, 512×512                                     |
+| `/site.webmanifest`     | `public/site.webmanifest`     | App name, scope, start URL, 192/512 icons        |
+| `/opengraph-image`      | `app/opengraph-image.tsx`     | PNG, 1200×630; name and exact headline only      |
+| `/sitemap.xml`          | `app/sitemap.ts`              | All indexable content routes; no placeholder/404 |
+| `/robots.txt`           | `app/robots.ts`               | Allows all crawlers and links the sitemap        |
+
+`lib/site.ts` owns the Metadata API configuration: metadataBase, canonical URLs, the `%s | Han Thar Htet Aung` title template, Open Graph, Twitter summary_large_image, icons, manifest, and viewport. Each content page has a unique title under 60 characters and description under 160; snippets are shortened at word boundaries without changing visible content. Theme-color is exported through Next.js's viewport API: dark `#080808`, light `#F6F5F2`. The manifest has a fixed dark installation color; browser chrome uses the two media-specific theme-color tags. Both the custom 404 and placeholder article are noindexed. A missing production domain falls back to localhost for development, so set `NEXT_PUBLIC_SITE_URL` before the production build.
+
+Home and About include Person JSON-LD with name, student jobTitle, GitHub, both email addresses, and UIT affiliation. The requested `alumniOf` field uses Schema.org's Role pattern with **currently enrolled student**, start year 2022, and no graduation/end date. It does not claim an earned degree. Projects and all nine project-detail routes include BreadcrumbList JSON-LD with absolute URLs and sequential positions. No telephone or street address is included. JSON-LD escapes `<` before insertion into HTML.
+
+Writeup detail pages use `og:type=article`, tags, author, and the real published date when supplied. The placeholder has no fabricated publication date. The manifest and icons provide installation metadata; no offline/service-worker behavior is claimed.
+
+Verification: run `npm run test:seo` against a fresh production server to inspect rendered metadata, JSON-LD, noindex rules, icons, manifest, sitemap, and robots. Results and previews are written to ignored `test-results/`.
+
+- [ ] Set the real domain and rebuild; verify every canonical, OG URL, breadcrumb, and sitemap URL uses it.
+- [ ] Run Home/About and a project URL through [Google Rich Results Test](https://search.google.com/test/rich-results). Person markup may not itself qualify for a Google rich result; also inspect it with [Schema Markup Validator](https://validator.schema.org/).
+- [ ] Inspect Home and a case study with [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) or [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to verify the social image and tags after deployment.
+- [ ] Confirm favicon rendering in both system themes and Apple/Android home-screen icons on real devices.
+- [ ] Open `/sitemap.xml`, `/robots.txt`, `/site.webmanifest`, and all icon URLs on the deployed site.
+- [ ] Keep the writeup noindexed until genuine content and its real publication date are ready; confirm the 404 still returns HTTP 404 and noindex.

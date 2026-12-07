@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PageIntro, Pill } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 import { writeups } from "@/lib/content";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
   "Writeups",
   "A space for future security lab notes, CTF reflections, and technical writeups. Currently contains one clearly marked placeholder.",

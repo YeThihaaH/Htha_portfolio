@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#111111"/><path d="M17 14v36m0-19c0-13 22-13 22 0v19" stroke="#F1F1EF" stroke-width="6" fill="none"/><circle cx="49" cy="47" r="3" fill="#F1F1EF"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .ground { fill: #080808; }
+    .mark { stroke: #F1F1EF; }
+    @media (prefers-color-scheme: light) {
+      .ground { fill: #F1F1EF; }
+      .mark { stroke: #080808; }
+    }
+  </style>
+  <rect class="ground" width="64" height="64" rx="12"/>
+  <path class="mark" d="M13 18v28m0-14h16m0-14v28m7-28h16m-8 0v28" fill="none" stroke-width="5" stroke-linecap="square"/>
+</svg>

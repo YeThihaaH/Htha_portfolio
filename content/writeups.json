@@ -5,6 +5,7 @@
     "tags": ["Placeholder"],
     "readingTime": "1 min read",
     "summary": "A space for a future lab walkthrough, technical note, or CTF reflection. No writeup has been published yet.",
-    "placeholder": true
+    "placeholder": true,
+    "publishedAt": null
   }
 ]

@@ -41,6 +41,7 @@ export interface Writeup {
   readingTime: string;
   summary: string;
   placeholder: boolean;
+  publishedAt: string | null;
 }
 // Public contracts for editable JSON; finite string fields are narrowed at import.
 export const projects: Project[] = projectData as Project[];

@@ -12,7 +12,9 @@
     "format:check": "prettier --check .",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:browser": "node scripts/verify.mjs",
-    "lighthouse": "node scripts/lighthouse.mjs"
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "icons:generate": "node scripts/generate-icons.mjs",
+    "test:seo": "node scripts/verify-seo.mjs"
   },
   "dependencies": {
     "@react-three/drei": "latest",
@@ -39,6 +41,7 @@
     "lighthouse": "latest",
     "playwright": "latest",
     "prettier": "latest",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.5",
     "typescript": "latest"
   },

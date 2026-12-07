@@ -37,3 +37,13 @@ Automated accessibility tools do not establish complete WCAG conformance. Deskto
 ## Remaining owner setup
 
 Real mail delivery has not been tested because Resend credentials and a verified sending domain were not supplied. Configure `.env.local` or hosting environment variables, then verify inbox delivery and Reply-To. A real domain, project repository links, resume PDF, and genuine writeups remain owner-supplied items. The placeholder writeup is marked and excluded from indexing and the sitemap.
+
+## SEO and icon update — 2026-12-08
+
+- Production build, ESLint, strict TypeScript, formatting, and all 4 existing unit tests passed after the metadata update. Dependency installation audit still reports 0 vulnerabilities.
+- `npm run test:seo` passed against the production server for all 16 content routes: unique titles below 60 characters, unique descriptions below 160 characters, canonical URLs, Open Graph/Twitter tags, viewport, both media-specific theme colors, icon links, and manifest link.
+- Person JSON-LD on Home/About includes the student job title, GitHub, both email addresses, and UIT relationship qualified as current enrollment; no telephone or street-address properties. BreadcrumbList validated on the project index and all 9 project-detail routes.
+- Writeup article type/tags verified; the placeholder has no publication timestamp and remains noindexed. Unknown pages return HTTP 404, noindex, and no canonical URL.
+- HTTP asset responses and binary dimensions verified: 32×32 ICO, both 180×180 Apple icon URLs, 192×192/512×512 app icons, and the 1200×630 OG PNG. SVG screenshots confirmed the exact dark/light background palettes. HT artwork and the name/headline-only OG preview were visually inspected.
+- Robots allows all crawlers and links the sitemap. Sitemap includes every indexable content route and omits the placeholder and 404.
+- Generated results: `test-results/seo-verification.json`, OG PNG preview, and SVG theme previews (ignored by Git). Production-domain Rich Results/social debugger checks remain on the README publishing checklist; no live external validation is claimed.

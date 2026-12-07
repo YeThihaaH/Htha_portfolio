@@ -1,4 +1,14 @@
 import { Button } from "@/components/ui";
+import { pageMetadata } from "@/lib/site";
+export const metadata = {
+  ...pageMetadata(
+    "Page not found",
+    "This page could not be found. Explore Han Thar Htet Aung’s cybersecurity portfolio and projects.",
+    "/404",
+  ),
+  alternates: { canonical: null },
+  robots: { index: false, follow: true },
+};
 export default function NotFound() {
   return (
     <div className="not-found">

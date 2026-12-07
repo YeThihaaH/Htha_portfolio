@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
 import { Manrope, IBM_Plex_Mono } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { siteUrl } from "@/lib/metadata";
+import { siteMetadata, siteViewport } from "@/lib/site";
 import "./globals.css";
 
 const sans = Manrope({
@@ -17,17 +16,8 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 const themeScript = `(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}var m=matchMedia('(prefers-color-scheme: dark)');m.addEventListener('change',function(e){try{if(!localStorage.getItem('theme'))document.documentElement.dataset.theme=e.matches?'dark':'light'}catch(e){}})})()`;
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: "Han Thar Htet Aung · Cybersecurity Portfolio",
-    template: "%s · Han Thar Htet Aung",
-  },
-  description:
-    "Cybersecurity student at UIT Yangon. Explore mobile security labs, Python security tools, and serverless development projects.",
-  applicationName: "Han Thar Htet Aung Portfolio",
-  authors: [{ name: "Han Thar Htet Aung" }],
-};
+export const metadata = siteMetadata;
+export const viewport = siteViewport;
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {

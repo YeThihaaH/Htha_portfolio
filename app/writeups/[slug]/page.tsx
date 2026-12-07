@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { writeups } from "@/lib/content";
-import { pageMetadata } from "@/lib/metadata";
+import { articleMetadata } from "@/lib/site";
 import { PageIntro, Pill } from "@/components/ui";
 import { Icon } from "@/components/Icon";
 export function generateStaticParams() {
@@ -17,12 +17,7 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const w = writeups.find((w) => w.slug === slug);
-  return w
-    ? {
-        ...pageMetadata(w.title, w.summary, `/writeups/${slug}`),
-        robots: { index: !w.placeholder, follow: true },
-      }
-    : {};
+  return w ? articleMetadata(w) : {};
 }
 export default async function Writeup({
   params,
@@ -47,6 +42,9 @@ export default async function Writeup({
           <Pill key={t}>{t}</Pill>
         ))}
         <span>{w.readingTime}</span>
+        {!w.placeholder && w.publishedAt && (
+          <time dateTime={w.publishedAt}>{w.publishedAt}</time>
+        )}
       </div>
       <article className="prose article-body">
         {w.placeholder && (

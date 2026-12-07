@@ -4,10 +4,12 @@ import path from "node:path";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { projects, profile } from "@/lib/content";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/site";
 import { Pill, ContactInvite } from "@/components/ui";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { Icon } from "@/components/Icon";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbSchema } from "@/lib/structured-data";
 
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
@@ -42,6 +44,13 @@ export default async function ProjectDetail({
     : null;
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/projects" },
+          { name: project.title, path: `/projects/${project.slug}` },
+        ])}
+      />
       <Link className="breadcrumb" href="/projects">
         <Icon /> Back to projects
       </Link>

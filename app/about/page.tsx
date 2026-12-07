@@ -1,6 +1,8 @@
 import { ContactInvite, PageIntro, Pill } from "@/components/ui";
 import { profile, competitions } from "@/lib/content";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
+import { personSchema } from "@/lib/structured-data";
 export const metadata = pageMetadata(
   "About",
   "Education, focus areas, languages, and ethical approach of Han Thar Htet Aung, a fourth-year cybersecurity major at UIT Yangon.",
@@ -9,6 +11,7 @@ export const metadata = pageMetadata(
 export default function About() {
   return (
     <>
+      <JsonLd data={personSchema()} />
       <PageIntro title="Curiosity, with purpose.">
         I’m Han Thar Htet Aung, a cybersecurity student learning through
         hands-on security work and collaborative engineering.

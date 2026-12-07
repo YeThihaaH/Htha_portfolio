@@ -4,7 +4,9 @@ import { Button, ContactInvite, Section } from "@/components/ui";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Icon } from "@/components/Icon";
 import { profile, projects } from "@/lib/content";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
+import { personSchema } from "@/lib/structured-data";
 
 export const metadata = pageMetadata(
   "Cybersecurity portfolio",
@@ -14,6 +16,7 @@ export const metadata = pageMetadata(
 export default function Home() {
   return (
     <>
+      <JsonLd data={personSchema()} />
       <section className="hero">
         <div className="hero-topline">
           <span>{profile.location.toUpperCase()}</span>

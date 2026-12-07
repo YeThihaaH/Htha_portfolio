@@ -2,7 +2,7 @@ import { PageIntro } from "@/components/ui";
 import { ContactForm } from "@/components/ContactForm";
 import { Icon } from "@/components/Icon";
 import { profile } from "@/lib/content";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata(
   "Contact",
   "Contact Han Thar Htet Aung in Yangon, Myanmar by email, GitHub, or the secure contact form for security work and collaboration.",
