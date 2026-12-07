@@ -1,10 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import profile from "@/content/profile.json";
+import { resolveSiteUrl } from "./site-url";
 
 export const site = {
   name: profile.name,
   headline: profile.headline,
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  url: resolveSiteUrl({
+    NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
+    VERCEL_PROJECT_PRODUCTION_URL: process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    VERCEL: process.env.VERCEL,
+  }),
   titleTemplate: `%s | ${profile.name}`,
   description:
     "Cybersecurity student at UIT Yangon. Explore mobile security labs, Python security tools, and serverless development projects.",

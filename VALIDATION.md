@@ -47,3 +47,11 @@ Real mail delivery has not been tested because Resend credentials and a verified
 - HTTP asset responses and binary dimensions verified: 32×32 ICO, both 180×180 Apple icon URLs, 192×192/512×512 app icons, and the 1200×630 OG PNG. SVG screenshots confirmed the exact dark/light background palettes. HT artwork and the name/headline-only OG preview were visually inspected.
 - Robots allows all crawlers and links the sitemap. Sitemap includes every indexable content route and omits the placeholder and 404.
 - Generated results: `test-results/seo-verification.json`, OG PNG preview, and SVG theme previews (ignored by Git). Production-domain Rich Results/social debugger checks remain on the README publishing checklist; no live external validation is claimed.
+
+## Deployed social-preview URL fix — 2026-12-08
+
+The live site was reachable, but its raw HTML advertised `http://localhost:3000` for canonical, Open Graph URL/image, Twitter image, sitemap URLs, and the robots sitemap link. Telegram/Facebook user agents received the same incorrect URLs. The public `/opengraph-image` endpoint itself returned HTTP 200 and PNG data, so the advertised image origin was the observed failure.
+
+Public-origin resolution now uses explicit `NEXT_PUBLIC_SITE_URL`, Vercel's production hostname, or this portfolio’s verified Vercel domain on Vercel. Local development retains localhost. Invalid localhost/insecure/example origins are rejected on Vercel instead of being silently published.
+
+Nine unit tests pass, including Vercel-without-configuration, custom-domain precedence, and invalid-origin regression cases. Production build with `VERCEL=1` and no explicit site URL passed. All 16 SEO route checks passed against that build with the public origin expected; raw Telegram, Facebook, and Twitter crawler requests were also checked for URLs present in the initial HTML head. Lint, strict TypeScript, and formatting passed.

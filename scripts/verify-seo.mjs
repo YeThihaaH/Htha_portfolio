@@ -25,6 +25,28 @@ const context = await browser.newContext();
 const page = await context.newPage();
 const results = { pages: [], assets: [], checks: [] };
 try {
+  for (const agent of [
+    "TelegramBot (like TwitterBot)",
+    "facebookexternalhit/1.1",
+    "Twitterbot/1.0",
+  ]) {
+    const response = await fetch(base, { headers: { "user-agent": agent } });
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    const head = html.split("</head>")[0];
+    const image = head.match(/<meta property="og:image" content="([^"]+)"/);
+    const canonical = head.match(/<link rel="canonical" href="([^"]+)"/);
+    assert.ok(image, `${agent}: OG image in initial HTML head`);
+    assert.ok(canonical, `${agent}: canonical in initial HTML head`);
+    assert.equal(
+      new URL(image[1].replaceAll("&amp;", "&")).origin,
+      new URL(origin).origin,
+    );
+    assert.equal(new URL(canonical[1]).origin, new URL(origin).origin);
+  }
+  results.checks.push(
+    "Telegram, Facebook, and Twitter crawlers receive the correct public URLs in the initial HTML head",
+  );
   const titles = new Set(),
     descriptions = new Set();
   for (const route of routes) {
