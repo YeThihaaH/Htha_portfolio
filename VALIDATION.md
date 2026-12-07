@@ -55,3 +55,13 @@ The live site was reachable, but its raw HTML advertised `http://localhost:3000`
 Public-origin resolution now uses explicit `NEXT_PUBLIC_SITE_URL`, Vercel's production hostname, or this portfolio’s verified Vercel domain on Vercel. Local development retains localhost. Invalid localhost/insecure/example origins are rejected on Vercel instead of being silently published.
 
 Nine unit tests pass, including Vercel-without-configuration, custom-domain precedence, and invalid-origin regression cases. Production build with `VERCEL=1` and no explicit site URL passed. All 16 SEO route checks passed against that build with the public origin expected; raw Telegram, Facebook, and Twitter crawler requests were also checked for URLs present in the initial HTML head. Lint, strict TypeScript, and formatting passed.
+
+## SEO completeness and staging policy — 2026-12-08
+
+- Existing framework, page copy, layout, styles, components, and visual assets retained. Canonical and social URLs are now explicit absolute URLs in the Metadata API.
+- Removed writeup meta-keywords, the repeated favicon declaration, and the repeated custom 404 robots declaration. Article topics remain in Open Graph article tags.
+- Metadata is blocked into the initial HTML head for all user agents with `htmlLimitedBots: /.*/`. The SEO suite parses the original response with an inert DOM parser and checks for metadata incorrectly appearing in the body; it no longer relies only on hydrated DOM state.
+- Separate Vercel preview and production builds passed. Each was served and checked across all 16 content routes (32 page checks total), including title/description uniqueness and lengths, canonical/social tags, image alt text, duplicate tags/icons, JSON-LD, icons and image dimensions, manifest, and crawler responses.
+- Preview: every content page has noindex/nofollow metadata and an X-Robots-Tag response header; the sitemap has no entries and robots.txt advertises no sitemap. Production: ordinary pages have index/follow, no noindex response header, and the full indexable sitemap. The placeholder remains noindexed in production. Unknown root, project, and writeup routes return 404 with one noindex tag and no canonical.
+- All 13 unit tests pass, including production-vs-preview/custom/staging policy cases and configuration typo detection. ESLint, strict TypeScript, formatting, and diff checks passed.
+- Remaining owner-supplied information is marked `[TODO: ...]` in `SEO-TODO.md`; no profile, publication date, or achievement was invented. Staging and production results are under ignored `test-results/seo-staging-verification.json` and `test-results/seo-verification.json`.

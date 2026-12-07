@@ -5,6 +5,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 
 const base = process.env.TEST_URL || "http://localhost:3000";
 const origin = process.env.NEXT_PUBLIC_SITE_URL || base;
+const excluded = process.env.EXPECT_NOINDEX === "1";
 const projects = JSON.parse(await readFile("content/projects.json", "utf8"));
 const writeups = JSON.parse(await readFile("content/writeups.json", "utf8"));
 const profile = JSON.parse(await readFile("content/profile.json", "utf8"));
@@ -52,26 +53,99 @@ try {
   for (const route of routes) {
     const response = await page.goto(base + route);
     assert.equal(response.status(), 200, route);
-    const metadata = await page.evaluate(() => ({
-      title: document.title,
-      metas: [...document.querySelectorAll("meta")].map((el) => ({
-        name: el.getAttribute("name") || el.getAttribute("property"),
-        content: el.content,
-        media: el.getAttribute("media"),
-      })),
-      canonical: document.querySelector('link[rel="canonical"]')?.href,
-      manifest: document.querySelector('link[rel="manifest"]')?.href,
-      icons: [
-        ...document.querySelectorAll(
-          'link[rel="icon"],link[rel="apple-touch-icon"]',
-        ),
-      ].map((el) => el.href),
-      jsonLd: [
-        ...document.querySelectorAll('script[type="application/ld+json"]'),
-      ].map((el) => JSON.parse(el.textContent)),
-    }));
+    const metadata = await page.evaluate(
+      (html) => {
+        const document = new DOMParser().parseFromString(html, "text/html");
+        return {
+          title: document.title,
+          titleCount: document.head.querySelectorAll("title").length,
+          canonicalCount: document.head.querySelectorAll(
+            'link[rel="canonical"]',
+          ).length,
+          lateMetadataCount: document.body.querySelectorAll(
+            'meta[name="description"],meta[property^="og:"],meta[name^="twitter:"],link[rel="canonical"]',
+          ).length,
+          metas: [...document.head.querySelectorAll("meta")].map((el) => ({
+            name: el.getAttribute("name") || el.getAttribute("property"),
+            content: el.content,
+            media: el.getAttribute("media"),
+          })),
+          canonical: document.querySelector('link[rel="canonical"]')?.href,
+          manifest: document.querySelector('link[rel="manifest"]')?.href,
+          icons: [
+            ...document.querySelectorAll(
+              'link[rel="icon"],link[rel="apple-touch-icon"]',
+            ),
+          ].map((el) => el.href),
+          jsonLd: [
+            ...document.querySelectorAll('script[type="application/ld+json"]'),
+          ].map((el) => JSON.parse(el.textContent)),
+        };
+      },
+      await response.text(),
+    );
     const meta = (name) =>
       metadata.metas.find((item) => item.name === name)?.content;
+    assert.equal(metadata.titleCount, 1, `${route}: one title in initial head`);
+    assert.equal(
+      metadata.canonicalCount,
+      1,
+      `${route}: one canonical in initial head`,
+    );
+    assert.equal(
+      metadata.lateMetadataCount,
+      0,
+      `${route}: metadata is not streamed into the body`,
+    );
+    assert.equal(
+      metadata.metas.filter((item) => item.name === "keywords").length,
+      0,
+      `${route}: no meta-keywords`,
+    );
+    for (const key of [
+      "description",
+      "robots",
+      "og:title",
+      "og:description",
+      "og:type",
+      "og:url",
+      "og:image",
+      "og:image:alt",
+      "twitter:card",
+      "twitter:title",
+      "twitter:description",
+      "twitter:image",
+      "twitter:image:alt",
+    ]) {
+      assert.equal(
+        metadata.metas.filter((item) => item.name === key).length,
+        1,
+        `${route}: one ${key} tag`,
+      );
+    }
+    const normalizedIcons = metadata.icons.map((icon) => {
+      const parsed = new URL(icon, base);
+      return parsed.pathname;
+    });
+    assert.equal(
+      new Set(normalizedIcons).size,
+      normalizedIcons.length,
+      `${route}: no duplicate icon URLs`,
+    );
+    const placeholder = writeups.some(
+      (article) => article.placeholder && route === `/writeups/${article.slug}`,
+    );
+    assert.match(
+      meta("robots"),
+      excluded || placeholder ? /noindex/ : /(?:^|,\s*)index(?:,|$)/,
+      `${route}: indexing policy`,
+    );
+    if (excluded) assert.match(response.headers()["x-robots-tag"], /noindex/);
+    else
+      assert.ok(
+        !response.headers()["x-robots-tag"]?.includes("noindex"),
+        `${route}: production not blocked`,
+      );
     assert.ok(
       metadata.title.length < 60,
       `${route}: title length ${metadata.title.length}`,
@@ -101,6 +175,8 @@ try {
       "twitter:title",
       "twitter:description",
       "twitter:image",
+      "og:image:alt",
+      "twitter:image:alt",
     ])
       assert.ok(meta(key), `${route}: ${key}`);
     assert.equal(meta("og:title"), metadata.title);
@@ -188,6 +264,7 @@ try {
     .locator('meta[name="robots"]')
     .evaluateAll((els) => els.map((el) => el.content));
   assert.ok(robotTags.some((value) => value.includes("noindex")));
+  assert.equal(robotTags.length, 1, "404: no duplicate robots metadata");
   assert.equal(await page.locator('link[rel="canonical"]').count(), 0);
   results.checks.push(
     "404 returns HTTP 404, noindex, and no misleading canonical",
@@ -261,10 +338,12 @@ try {
   );
   const robots = await (await fetch(base + "/robots.txt")).text();
   assert.match(robots, /Allow: \//);
-  assert.ok(robots.includes(`Sitemap: ${url("/sitemap.xml")}`));
+  assert.equal(robots.includes(`Sitemap: ${url("/sitemap.xml")}`), !excluded);
   assert.doesNotMatch(robots, /Disallow: \/\S/);
   const sitemap = await (await fetch(base + "/sitemap.xml")).text();
-  for (const route of routes.filter(
+  if (excluded)
+    assert.ok(!sitemap.includes("<loc>"), "staging sitemap is empty");
+  for (const route of (excluded ? [] : routes).filter(
     (route) =>
       !writeups.some((w) => w.placeholder && route === `/writeups/${w.slug}`),
   ))
@@ -273,12 +352,16 @@ try {
     assert.ok(!sitemap.includes(`/writeups/${article.slug}`));
   assert.ok(!sitemap.includes("/404"));
   results.checks.push(
-    "Robots allows crawlers; sitemap includes all indexable content and omits placeholder/404",
+    excluded
+      ? "Staging: all pages noindexed in initial head and headers, no sitemap entries or advertised sitemap"
+      : "Production: pages remain indexable; sitemap includes all indexable content and omits placeholder/404",
   );
 } finally {
   await browser.close();
   await writeFile(
-    "test-results/seo-verification.json",
+    excluded
+      ? "test-results/seo-staging-verification.json"
+      : "test-results/seo-verification.json",
     JSON.stringify(results, null, 2),
   );
 }

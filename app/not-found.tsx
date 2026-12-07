@@ -7,7 +7,8 @@ export const metadata = {
     "/404",
   ),
   alternates: { canonical: null },
-  robots: { index: false, follow: true },
+  // Next.js adds noindex for 404s; suppress inherited robots to avoid a duplicate.
+  robots: null,
 };
 export default function NotFound() {
   return (

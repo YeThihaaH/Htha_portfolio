@@ -1,4 +1,11 @@
 import type { NextConfig } from "next";
+import { isIndexableEnvironment } from "./lib/indexing.ts";
+
+const indexable = isIndexableEnvironment({
+  VERCEL_ENV: process.env.VERCEL_ENV,
+  SITE_ENV: process.env.SITE_ENV,
+  NODE_ENV: process.env.NODE_ENV,
+});
 
 // Static pages need Next's inline hydration scripts. See README for this CSP tradeoff.
 const csp = [
@@ -18,11 +25,16 @@ const csp = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Keep complete social metadata in the initial head for every crawler.
+  htmlLimitedBots: /.*/,
   async headers() {
     return [
       {
         source: "/(.*)",
         headers: [
+          ...(!indexable
+            ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]
+            : []),
           { key: "Content-Security-Policy", value: csp },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

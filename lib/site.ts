@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import profile from "@/content/profile.json";
 import { resolveSiteUrl } from "./site-url";
+import { isIndexableEnvironment } from "./indexing";
 
 export const site = {
   name: profile.name,
@@ -9,6 +10,11 @@ export const site = {
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
     VERCEL_PROJECT_PRODUCTION_URL: process.env.VERCEL_PROJECT_PRODUCTION_URL,
     VERCEL: process.env.VERCEL,
+  }),
+  indexable: isIndexableEnvironment({
+    VERCEL_ENV: process.env.VERCEL_ENV,
+    SITE_ENV: process.env.SITE_ENV,
+    NODE_ENV: process.env.NODE_ENV,
   }),
   titleTemplate: `%s | ${profile.name}`,
   description:
@@ -40,23 +46,26 @@ export function pageMetadata(
   const shortTitle = snippet(title, 59 - ` | ${site.name}`.length);
   const fullTitle = `${shortTitle} | ${site.name}`;
   const summary = snippet(description, 159);
+  const canonical = absoluteUrl(path);
+  const image = { ...site.ogImage, url: absoluteUrl(site.ogImage.url) };
   return {
     title: path === "/" ? { absolute: fullTitle } : shortTitle,
     description: summary,
-    alternates: { canonical: path },
+    alternates: { canonical },
+    robots: { index: site.indexable, follow: site.indexable },
     openGraph: {
       title: fullTitle,
       description: summary,
       type: "website",
-      url: path,
+      url: canonical,
       siteName: site.name,
-      images: [site.ogImage],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description: summary,
-      images: [site.ogImage],
+      images: [image],
     },
   };
 }
@@ -90,8 +99,10 @@ export function articleMetadata(article: {
   return {
     ...metadata,
     authors: [{ name: site.name }],
-    keywords: article.tags,
-    robots: { index: !article.placeholder, follow: true },
+    robots: {
+      index: site.indexable && !article.placeholder,
+      follow: site.indexable,
+    },
     openGraph: {
       ...metadata.openGraph,
       type: "article",
@@ -116,7 +127,6 @@ export const siteMetadata: Metadata = {
   manifest: "/site.webmanifest",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "32x32", type: "image/x-icon" },
       { url: "/icon.svg", sizes: "any", type: "image/svg+xml" },
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/icon-512.png", sizes: "512x512", type: "image/png" },

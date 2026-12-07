@@ -4,7 +4,7 @@ A multi-page, monochrome cybersecurity portfolio built with Next.js 16.5.1 App R
 
 ## Run locally
 
-Requires Node.js 22.13+ and npm (Node 24 LTS recommended).
+Requires Node.js 22.18+ and npm (Node 24 LTS recommended, including native TypeScript loading for the shared build configuration).
 
 ```sh
 npm ci
@@ -159,6 +159,12 @@ Home and About include Person JSON-LD with name, student jobTitle, GitHub, both 
 Writeup detail pages use `og:type=article`, tags, author, and the real published date when supplied. The placeholder has no fabricated publication date. The manifest and icons provide installation metadata; no offline/service-worker behavior is claimed.
 
 Verification: run `npm run test:seo` against a fresh production server to inspect rendered metadata, JSON-LD, noindex rules, icons, manifest, sitemap, and robots. Results and previews are written to ignored `test-results/`.
+
+`lib/indexing.ts` keeps production indexable and excludes Vercel preview/development/custom environments. For staging on another host, set `SITE_ENV=staging` during both build and serving. Leave that variable unset for ordinary production, or use `SITE_ENV=production`. Development is noindexed by default. Staging receives noindex/nofollow in page metadata and the `X-Robots-Tag` response header, has an empty sitemap, and does not advertise a sitemap in robots.txt. Crawling stays allowed so crawlers can read the [noindex directives](https://developers.google.com/search/docs/crawling-indexing/block-indexing); robots.txt is not used as an indexing directive. Build again with production settings when promoting a staging artifact.
+
+All metadata is resolved into the initial HTML head via Next.js's [`htmlLimitedBots` configuration](https://nextjs.org/docs/app/api-reference/config/next-config-js/htmlLimitedBots), including for unknown preview crawlers. Meta-keywords are omitted; article topic tags remain in Open Graph article metadata. The favicon uses the automatic App Router link once, and 404 pages rely on Next.js’s automatic noindex tag instead of adding a second robots tag. The SEO test parses raw response HTML and checks singleton metadata and normalized icon URLs for duplicates. Set `EXPECT_NOINDEX=1` when running the same test suite against staging. `NEXT_PUBLIC_SITE_URL` passed to the test specifies the expected canonical origin if it differs from `TEST_URL`.
+
+Verified site identity, audience, domain, social image, and remaining `[TODO: ...]` owner inputs are recorded in [SEO-TODO.md](SEO-TODO.md). The SEO update changes metadata/configuration only; existing layout, styles, typography, and visual assets are retained.
 
 - [ ] Set the real domain and rebuild; verify every canonical, OG URL, breadcrumb, and sitemap URL uses it.
 - [ ] Run Home/About and a project URL through [Google Rich Results Test](https://search.google.com/test/rich-results). Person markup may not itself qualify for a Google rich result; also inspect it with [Schema Markup Validator](https://validator.schema.org/).
