@@ -1,0 +1,46 @@
+{
+  "name": "han-thar-htet-aung-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/next.mjs dev --webpack",
+    "build": "node scripts/next.mjs build --webpack",
+    "start": "node scripts/next.mjs start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "test:browser": "node scripts/verify.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "latest",
+    "@react-three/fiber": "latest",
+    "next": "16.5.1",
+    "next-mdx-remote": "latest",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "resend": "latest",
+    "three": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "latest",
+    "@next/swc-wasm-nodejs": "^16.5.1",
+    "@tailwindcss/oxide-wasm32-wasi": "^4.3.5",
+    "@tailwindcss/postcss": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@types/three": "latest",
+    "eslint": "latest",
+    "eslint-config-next": "16.5.1",
+    "lighthouse": "latest",
+    "playwright": "latest",
+    "prettier": "latest",
+    "tailwindcss": "4.3.5",
+    "typescript": "latest"
+  },
+  "type": "module"
+}

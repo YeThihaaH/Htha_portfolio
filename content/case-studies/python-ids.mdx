@@ -1,0 +1,21 @@
+## Problem
+
+The project explored how a custom tool could capture local network traffic, inspect protocol details, and identify suspicious signatures during simulated network attacks.
+
+## Approach
+
+A real-time packet sniffer engine was developed in Python using Scapy. It captures raw frames, parses protocol headers, and monitors TCP/IP traffic across a local area network.
+
+Detection logic inspects payloads for suspicious signatures and triggers automated alerts. Simulated attacks were used in a multi-OS LAN lab environment with Kali Linux, Windows, and macOS.
+
+## Tools
+
+Python, Scapy, Kali Linux, Windows, and macOS.
+
+## Security considerations
+
+Network capture is limited to authorized lab traffic and owned systems. Packet contents may contain sensitive information and must be handled accordingly. This portfolio does not publish captured traffic or sensitive data.
+
+## Outcome
+
+The project produced a custom real-time packet sniffer with signature inspection and automated alerts for simulated network attacks. The source does not provide detection accuracy, throughput measurements, or a production deployment claim.

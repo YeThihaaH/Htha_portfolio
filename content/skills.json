@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Cybersecurity & Analysis",
+    "groups": [
+      {
+        "label": null,
+        "items": [
+          "Penetration Testing (Web & Mobile)",
+          "Network Traffic & Deep Packet Analysis",
+          "Vulnerability Assessment & Exploitation",
+          "Incident Response & Digital Forensics",
+          "OSINT (Open-Source Intelligence)",
+          "OWASP Top 10 & OWASP Mobile Top 10",
+          "Firewalls, ACL Configuration & Wireless Security"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Security Tools & Frameworks",
+    "groups": [
+      { "label": "Network & Traffic", "items": ["Wireshark", "Scapy", "Nmap"] },
+      {
+        "label": "Web & Mobile AppSec",
+        "items": [
+          "Burp Suite",
+          "MobSF (Mobile Security Framework)",
+          "ADB (Android Debug Bridge)",
+          "Genymotion"
+        ]
+      },
+      {
+        "label": "Version Control & Cloud",
+        "items": ["Git", "Cloudflare Workers", "Supabase", "n8n"]
+      }
+    ]
+  },
+  {
+    "name": "Programming & Scripting",
+    "groups": [
+      {
+        "label": "Languages",
+        "items": [
+          "Python (Intermediate)",
+          "JavaScript",
+          "C++",
+          "Java",
+          "Bash / Shell Scripting",
+          "Prolog"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Operating Systems & Infrastructure",
+    "groups": [
+      {
+        "label": null,
+        "items": [
+          "Kali Linux Administration",
+          "RedHat Linux",
+          "Android OS",
+          "Windows",
+          "macOS"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Soft Skills & Languages",
+    "groups": [
+      {
+        "label": "Soft Skills",
+        "items": [
+          "Analytical Problem-Solving",
+          "Team Collaboration",
+          "Rapid Prototyping",
+          "Agile/Scrum Fundamentals"
+        ]
+      },
+      {
+        "label": "Languages",
+        "items": [
+          "Burmese (Native)",
+          "English (Intermediate)",
+          "Korean (Level 1)",
+          "Mandarin Chinese (Currently Learning)"
+        ]
+      }
+    ]
+  }
+]

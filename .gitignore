@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+test-results/
+.impeccable/
+# Private source contains contact details that must never enter the public repository.
+Han Thar Htet Aung - Complete Portfolio.md

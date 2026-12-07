@@ -1,0 +1,33 @@
+{
+  "name": "Han Thar Htet Aung",
+  "headline": "Cybersecurity Student | Offensive Security Enthusiast | Security Tool Developer",
+  "location": "Yangon, Myanmar",
+  "emails": ["hantharhtetaung41@gmail.com", "hantharhtetaung@uit.edu.mm"],
+  "github": "https://github.com/BrilliBlanco",
+  "about": "An analytical fourth-year Cybersecurity major at the University of Information Technology (UIT), with hands-on experience in web and mobile penetration testing, network traffic analysis, digital forensics, and custom security tool development. My work includes virtualized security labs, a custom intrusion detection system, and collaborative projects. I continue to learn through CTF competitions, hackathons, and practical engineering.",
+  "degree": "Bachelor of Computer Technology (Cyber Security)",
+  "university": "University of Information Technology (UIT)",
+  "educationPeriod": "2022 – 2027 (Expected)",
+  "coursework": [
+    "Network & Internet Security",
+    "Ethical Hacking",
+    "Incident Response",
+    "Digital Forensics",
+    "Network Operating Systems",
+    "Cryptography",
+    "System Administration"
+  ],
+  "focusAreas": [
+    "Web & mobile penetration testing",
+    "Network traffic analysis",
+    "Digital forensics",
+    "Security tool development"
+  ],
+  "languages": [
+    "Burmese (Native)",
+    "English (Intermediate)",
+    "Korean (Level 1)",
+    "Mandarin Chinese (Currently Learning)"
+  ],
+  "ethics": "All offensive security work is carried out only in legal, authorized environments: labs, CTFs, intentionally vulnerable applications, and owned systems."
+}

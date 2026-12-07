@@ -1,0 +1,39 @@
+[
+  {
+    "name": "Myanmar Cyber Security Challenge (MCSC)",
+    "year": 2026,
+    "status": "Registered Competitor",
+    "focus": "Web Security, Binary Exploitation, Reverse Engineering, Forensics, Cryptography"
+  },
+  {
+    "name": "Cursor Hackathon",
+    "year": 2026,
+    "status": "Participant",
+    "focus": "Rapid AI-assisted software prototyping"
+  },
+  {
+    "name": "Lexington Informatics Tournament (LIT)",
+    "year": 2026,
+    "status": "Participant",
+    "focus": null
+  },
+  {
+    "name": "BackdoorCTF",
+    "year": 2026,
+    "status": "Participant",
+    "focus": null
+  },
+  {
+    "name": "CERTUNLP - Metared CTF",
+    "year": 2025,
+    "status": "Participant",
+    "focus": null
+  },
+  {
+    "name": "CybergonCTF",
+    "year": 2024,
+    "status": "Participant",
+    "focus": null
+  },
+  { "name": "NovaCTF", "year": 2024, "status": "Participant", "focus": null }
+]

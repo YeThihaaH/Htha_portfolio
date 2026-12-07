@@ -1,0 +1,29 @@
+[
+  {
+    "name": "ISO/IEC 27001:2022 Information Security Associate™",
+    "issuer": "SkillFront",
+    "status": null
+  },
+  { "name": "RedHat Linux Certification", "issuer": null, "status": null },
+  {
+    "name": "ITPEC IP (Information Technology Passport) Certificate",
+    "issuer": null,
+    "status": null
+  },
+  {
+    "name": "Scrum Fundamentals Certified™",
+    "issuer": "SkillFront",
+    "status": null
+  },
+  { "name": "Lean Six Sigma", "issuer": "SkillFront", "status": null },
+  {
+    "name": "ISO 9001 Quality Management System Associate™",
+    "issuer": "SkillFront",
+    "status": null
+  },
+  {
+    "name": "Google Project Management",
+    "issuer": "Coursera",
+    "status": "In Progress"
+  }
+]
