@@ -135,6 +135,8 @@ Dependency audit on 2026-12-08: **0 vulnerabilities** (including development dep
 
 ## Favicon, metadata, and SEO
 
+Google Search Console ownership verification is provided in both supported forms: `public/google6c40832ebc9daec5.html` serves the original verification file at `/google6c40832ebc9daec5.html`, and `siteMetadata.verification.google` in `lib/site.ts` emits the supplied verification meta tag in the initial HTML head. Keep both in place after verification succeeds.
+
 The HT monogram uses near-black `#080808` and off-white `#F1F1EF`. `app/icon.svg` switches its colors with `prefers-color-scheme`. The checked-in raster files are generated from the same SVG with `npm run icons:generate` (Sharp is a development dependency); they are ready to serve without generation during deployment.
 
 | Public URL              | Implementation                | Format / size                                    |

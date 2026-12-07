@@ -125,6 +125,9 @@ export const siteMetadata: Metadata = {
   applicationName: `${site.name} Portfolio`,
   authors: [{ name: site.name }],
   manifest: "/site.webmanifest",
+  verification: {
+    google: "3gm8OHXCMe3D8_KkvdPslODL41tKPwiRw9pT_gqYxxM",
+  },
   icons: {
     icon: [
       { url: "/icon.svg", sizes: "any", type: "image/svg+xml" },
